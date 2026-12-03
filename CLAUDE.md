@@ -14,11 +14,14 @@ Route groups organize the `app/` directory without affecting URLs:
   `unauthorized` (shown to signed-in non-admins).
 - `app/api/auth/[...nextauth]/route.ts` — the Auth.js request handler.
 - `app/page.tsx` — root route; redirects to `/dashboard`.
+- `app/examples/` — the design kit's example pages (development only, 404 in production).
 
 Component locations:
 
-- `components/ui/` — shadcn/ui primitives (Button, Card, DataTable, Dialog, Tabs, …).
-- `components/layout/` — `Sidebar.tsx` and `TopBar.tsx`, the admin shell.
+- `components/ui/` — the full shadcn/ui kit (about 60 components, new-york v3 style) plus `DataTable`.
+- `components/layout/` — `Sidebar.tsx` and `TopBar.tsx`, the admin shell, plus the kit's
+  layouts (`sidebar-layout`, `top-nav-layout`, `site-layout`, `centered-layout`), `page-header`,
+  `states` and `user-menu`.
 - `components/dashboard/` — dashboard widgets (`StatCards`, `ActivityChart`, `ActivityTable`).
 - `components/settings/` — the tabbed settings forms.
 
@@ -38,21 +41,17 @@ Auth flow:
 1. Create the page at `app/(admin)/your-page/page.tsx`, exporting a default
    component. It automatically inherits the admin shell from
    `app/(admin)/layout.tsx`.
-2. Add a nav link in `components/layout/Sidebar.tsx`: push an entry onto the
-   `navItems` array with `href: "/your-page"`, a `label`, and a lucide `icon`.
+2. Add a nav link in `config/site.ts`: push an entry onto the `navigation` array
+   with `href: "/your-page"`, a `title`, and a lucide `icon`. The sidebar reads it.
 3. Route protection is automatic — everything under `(admin)` is already guarded
    by `middleware.ts`. Only edit the middleware if your page must be *public*: add
    its path to the early `NextResponse.next()` allowlist alongside `/login`.
 
-## How to add a shadcn component
+## shadcn/ui components
 
-```bash
-pnpm dlx shadcn@latest add <component>
-```
-
-This writes the component into `components/ui/` using the settings in
-`components.json` (new-york style, zinc base color). Import it via the `@/components/ui`
-alias.
+Every shadcn/ui component is already in `components/ui/` (installs are not available to
+agents, so do not run `pnpm dlx shadcn add`). Import via the `@/components/ui` alias. They are
+the Tailwind 3 / React 18 versions; see DESIGN.md §8.
 
 ## Key files map
 
@@ -63,6 +62,9 @@ alias.
 | `lib/api.ts`                    | Typed fetch helpers (`getUsers`/`createUser`/`deleteUser`); falls back to mock data when `NEXT_PUBLIC_API_URL` is unset. |
 | `components/ui/data-table.tsx`  | Reusable TanStack-backed DataTable with built-in search.                   |
 | `lib/utils.ts`                  | `cn()` class-name helper (clsx + tailwind-merge).                          |
+| `config/site.ts`                | App name, locale, currency and the sidebar navigation.                     |
+| `lib/format.ts`                 | Dates, money and numbers for display (`formatDate`, `formatMoney`, …).     |
+| `styles/tokens.css`             | Colour tokens (devfab Ember palette, light + dark); mapped in `tailwind.config.ts`. |
 | `types/next-auth.d.ts`          | Module augmentation adding `role` to the session and JWT types.            |
 
 ## Conventions
@@ -74,3 +76,20 @@ alias.
 - Import through the `@/` path alias, not relative `../../` chains.
 - Validate forms with React Hook Form + Zod, following the `components/settings/` forms.
 - Keep the request logger: every HTTP request must log one JSON line with status and duration (Monitoring tab).
+
+## UI: use the design kit
+
+- Read `DESIGN.md` before any UI work. Admin pages go under `app/(admin)/` and use its shell;
+  another area picks its layout from DESIGN.md §1. Build screens from `components/ui`
+  (every shadcn/ui component is installed) and the example pages in `app/examples/_components`.
+- Colours only from tokens (`bg-primary`, `text-muted-foreground`...), never `#hex`,
+  `rgb()` or palette classes like `bg-blue-500`. Tokens live in `styles/tokens.css` (HSL
+  channels) + `tailwind.config.ts`; in charts write `hsl(var(--chart-1))`. The brand colour
+  is one import in `app/globals.css`.
+- Every data screen has loading, empty and error states (`components/layout/states.tsx`).
+- The first UI ticket renames the app in `config/site.ts`: "Scaffold Admin" never reaches a
+  shipped page.
+- Dates, prices and numbers go through `@/lib/format`; the signed-in user and Sign out live
+  in the shell (`TopBar`, or a layout's `user` prop), not in the page body.
+- `app/examples` is reference material and stays out of production; don't link to it.
+- Tailwind 3 here (not 4): `w-[--x]` not `w-(--x)`, `!p-0` not `p-0!`; see DESIGN.md §8.

@@ -41,7 +41,7 @@ export function StatCards() {
               <div
                 className={cn(
                   "flex items-center gap-1 text-xs font-medium",
-                  stat.trend === "up" ? "text-emerald-600" : "text-red-600",
+                  stat.trend === "up" ? "text-success" : "text-destructive",
                 )}
               >
                 <TrendIcon className="h-3.5 w-3.5" aria-hidden="true" />

@@ -24,9 +24,9 @@ interface DeviceSlice {
 
 // Hardcoded device split (percent).
 const DEVICE_DATA: DeviceSlice[] = [
-  { device: "Desktop", share: 58, color: "var(--chart-1)" },
-  { device: "Mobile", share: 31, color: "var(--chart-3)" },
-  { device: "Tablet", share: 11, color: "var(--chart-5)" },
+  { device: "Desktop", share: 58, color: "hsl(var(--chart-1))" },
+  { device: "Mobile", share: 31, color: "hsl(var(--chart-3))" },
+  { device: "Tablet", share: 11, color: "hsl(var(--chart-5))" },
 ];
 
 export function DevicePieChart() {
@@ -49,7 +49,7 @@ export function DevicePieChart() {
                 outerRadius={90}
                 paddingAngle={2}
                 strokeWidth={2}
-                stroke="var(--background)"
+                stroke="hsl(var(--background))"
               >
                 {DEVICE_DATA.map((slice) => (
                   <Cell key={slice.device} fill={slice.color} />
@@ -58,10 +58,10 @@ export function DevicePieChart() {
               <Tooltip
                 formatter={(value, name) => [`${value}%`, name]}
                 contentStyle={{
-                  background: "var(--popover)",
-                  border: "1px solid var(--border)",
+                  background: "hsl(var(--popover))",
+                  border: "1px solid hsl(var(--border))",
                   borderRadius: "var(--radius)",
-                  color: "var(--popover-foreground)",
+                  color: "hsl(var(--popover-foreground))",
                   fontSize: 12,
                 }}
               />
@@ -70,7 +70,7 @@ export function DevicePieChart() {
                 height={36}
                 iconType="circle"
                 formatter={(value: string) => (
-                  <span style={{ color: "var(--muted-foreground)", fontSize: 12 }}>
+                  <span style={{ color: "hsl(var(--muted-foreground))", fontSize: 12 }}>
                     {value}
                   </span>
                 )}

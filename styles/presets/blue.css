@@ -1,0 +1,20 @@
+/* Brand preset: blue. Sets the primary colour (buttons, links, focus ring, active nav). */
+:root {
+  --primary: 221.3 97.1% 53.5%;
+  --primary-foreground: 180 0% 98%;
+  --ring: 221.3 97.1% 53.5%;
+  --chart-1: 221.3 97.1% 53.5%;
+  --sidebar-primary: 221.3 97.1% 53.5%;
+  --sidebar-primary-foreground: 180 0% 98%;
+  --sidebar-ring: 221.3 97.1% 53.5%;
+}
+
+.dark {
+  --primary: 212 100% 65.8%;
+  --primary-foreground: 0 0% 9.1%;
+  --ring: 212 100% 65.8%;
+  --chart-1: 212 100% 65.8%;
+  --sidebar-primary: 212 100% 65.8%;
+  --sidebar-primary-foreground: 0 0% 9.1%;
+  --sidebar-ring: 212 100% 65.8%;
+}

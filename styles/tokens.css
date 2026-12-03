@@ -1,0 +1,96 @@
+/*
+ * Design tokens: every colour, radius and surface the UI uses, for light and dark mode.
+ * Components read these through Tailwind classes (bg-primary, text-muted-foreground,
+ * border-border...). Never write a raw colour (#hex, rgb(), bg-blue-500) in a screen:
+ * use a token, or add one here (and map it in tailwind.config.ts).
+ *
+ * Tailwind 3 format (shadcn/ui "new-york" v3): each value is bare HSL channels
+ * ("17.5 88.3% 40.4%"), and tailwind.config.ts maps the colour to hsl(var(--x)) so
+ * opacity modifiers work (bg-primary/90). Outside Tailwind classes (charts, inline
+ * styles) write hsl(var(--chart-1)), never var(--chart-1) alone.
+ *
+ * The defaults are devfab's own "Ember" palette (fleet-dashboard design/devfab-tokens.json),
+ * the same colours as the other devfab starters: warm paper page, white cards, carbon dark
+ * mode, burnt-ember primary, its status colours and the colour-blind-safe chart series.
+ * A preset imported in app/globals.css can override it.
+ *
+ * --control is the fill of inputs, selects, checkboxes and outline buttons (devfab's
+ * surface-control). The page is warm paper, not white, so components/ui use bg-control
+ * where upstream shadcn/ui uses bg-transparent / bg-background.
+ */
+:root {
+  --radius: 0.625rem;
+  --background: 45 18.2% 95.7%;
+  --foreground: 217.5 16.7% 9.4%;
+  --card: 0 0% 100%;
+  --card-foreground: 217.5 16.7% 9.4%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 217.5 16.7% 9.4%;
+  --primary: 17.5 88.3% 40.4%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 42.9 15.6% 91.2%;
+  --secondary-foreground: 217.5 16.7% 9.4%;
+  --muted: 42.9 15.6% 91.2%;
+  --muted-foreground: 216.9 6.5% 39.4%;
+  --accent: 42.9 15.6% 91.2%;
+  --accent-foreground: 217.5 16.7% 9.4%;
+  --destructive: 4.2 76.5% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 135.8 63.5% 24.7%;
+  --warning: 35.9 100% 24.9%;
+  --border: 42 12.8% 84.7%;
+  --input: 40 4.9% 51.8%;
+  --control: 0 0% 100%;
+  --ring: 17.5 88.3% 40.4%;
+  --chart-1: 201.6 77% 62.5%;
+  --chart-2: 41.5 100% 45.1%;
+  --chart-3: 163.7 100% 31%;
+  --chart-4: 326.7 44.9% 63.7%;
+  --chart-5: 201.6 100% 34.9%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 217.5 16.7% 9.4%;
+  --sidebar-primary: 17.5 88.3% 40.4%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 42.9 15.6% 91.2%;
+  --sidebar-accent-foreground: 217.5 16.7% 9.4%;
+  --sidebar-border: 42 12.8% 84.7%;
+  --sidebar-ring: 17.5 88.3% 40.4%;
+}
+
+.dark {
+  --background: 217.5 22.2% 7.1%;
+  --foreground: 220 14.3% 95.9%;
+  --card: 218.2 20% 10.8%;
+  --card-foreground: 220 14.3% 95.9%;
+  --popover: 216.9 18.8% 13.5%;
+  --popover-foreground: 220 14.3% 95.9%;
+  --primary: 17.1 86.9% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 217.5 18.6% 16.9%;
+  --secondary-foreground: 220 14.3% 95.9%;
+  --muted: 217.5 18.6% 16.9%;
+  --muted-foreground: 216.7 10.5% 66.3%;
+  --accent: 217.5 18.6% 16.9%;
+  --accent-foreground: 220 14.3% 95.9%;
+  --destructive: 0 82.4% 71%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 132.3 46.3% 62.7%;
+  --warning: 40 71.1% 62%;
+  --border: 217.9 15.4% 24.1%;
+  --input: 217.5 10.2% 46.3%;
+  --control: 217.5 22.2% 7.1%;
+  --ring: 15.8 100% 56.1%;
+  --chart-1: 201.6 77% 62.5%;
+  --chart-2: 41.5 100% 45.1%;
+  --chart-3: 163.7 100% 31%;
+  --chart-4: 326.7 44.9% 63.7%;
+  --chart-5: 201.6 100% 34.9%;
+  --sidebar: 218.2 20% 10.8%;
+  --sidebar-foreground: 220 14.3% 95.9%;
+  --sidebar-primary: 17.1 86.9% 42%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 217.5 18.6% 16.9%;
+  --sidebar-accent-foreground: 220 14.3% 95.9%;
+  --sidebar-border: 217.9 15.4% 24.1%;
+  --sidebar-ring: 15.8 100% 56.1%;
+}

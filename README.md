@@ -34,6 +34,8 @@ but sessions end on every restart. Register
 `https://<app host>/api/auth/callback/google` as a redirect URI. `AUTH_TRUST_HOST`
 is set, since the fleet serves the app behind its proxy.
 
+**UI work: read [DESIGN.md](DESIGN.md)** (the design kit: components, layouts, tokens, example pages at `/examples` in dev).
+
 A full-stack admin dashboard starter built with the Next.js App Router. It ships
 with authentication, role-based route protection, a component library, and four
 ready-made pages so you can start building your own admin surface immediately.
@@ -98,14 +100,14 @@ When registering the OAuth client, add
 
 ### Adding a nav item
 
-Nav links live in `components/layout/Sidebar.tsx`. Add an entry to the `navItems`
-array with an `href`, a `label`, and a [lucide](https://lucide.dev) `icon`:
+Nav links live in `config/site.ts`. Add an entry to the `navigation` array with an
+`href`, a `title`, and a [lucide](https://lucide.dev) `icon`:
 
 ```ts
-const navItems: NavItem[] = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+export const navigation: NavItem[] = [
+  { title: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   // ...
-  { href: "/reports", label: "Reports", icon: FileText },
+  { title: "Reports", href: "/reports", icon: FileText },
 ];
 ```
 

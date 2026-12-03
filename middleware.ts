@@ -11,6 +11,12 @@ export default auth((req) => {
     return NextResponse.next()
   }
 
+  // The design kit's example pages (app/examples) are public in development only; in a
+  // production build they 404 (app/examples/layout.tsx), so they stay behind sign-in here.
+  if (process.env.NODE_ENV !== "production" && pathname.startsWith("/examples")) {
+    return NextResponse.next()
+  }
+
   if (!req.auth) {
     return NextResponse.redirect(new URL("/login", req.nextUrl.origin))
   }

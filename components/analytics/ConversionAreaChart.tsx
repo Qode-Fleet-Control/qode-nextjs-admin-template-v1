@@ -48,24 +48,24 @@ export function ConversionAreaChart() {
             >
               <defs>
                 <linearGradient id="conversion-fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="var(--border)"
+                stroke="hsl(var(--border))"
                 vertical={false}
               />
               <XAxis
                 dataKey="day"
-                stroke="var(--muted-foreground)"
+                stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                stroke="var(--muted-foreground)"
+                stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
@@ -75,17 +75,17 @@ export function ConversionAreaChart() {
               <Tooltip
                 formatter={(value) => [`${value}%`, "Rate"]}
                 contentStyle={{
-                  background: "var(--popover)",
-                  border: "1px solid var(--border)",
+                  background: "hsl(var(--popover))",
+                  border: "1px solid hsl(var(--border))",
                   borderRadius: "var(--radius)",
-                  color: "var(--popover-foreground)",
+                  color: "hsl(var(--popover-foreground))",
                   fontSize: 12,
                 }}
               />
               <Area
                 type="monotone"
                 dataKey="rate"
-                stroke="var(--primary)"
+                stroke="hsl(var(--primary))"
                 strokeWidth={2}
                 fill="url(#conversion-fill)"
                 activeDot={{ r: 4 }}
