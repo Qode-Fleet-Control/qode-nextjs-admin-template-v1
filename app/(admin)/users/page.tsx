@@ -6,6 +6,7 @@ import { MoreHorizontal, Plus } from "lucide-react";
 import { toast } from "sonner";
 
 import { createUser, deleteUser, getUsers, type User } from "@/lib/api";
+import { formatDate } from "@/lib/format";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -56,11 +57,7 @@ function formatJoined(iso: string): string {
   if (Number.isNaN(date.getTime())) {
     return iso;
   }
-  return date.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  return formatDate(date);
 }
 
 function roleVariant(role: User["role"]): "default" | "secondary" | "outline" {

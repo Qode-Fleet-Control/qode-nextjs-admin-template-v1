@@ -2,18 +2,18 @@ import { site } from "@/config/site";
 
 // Formatting for anything a person reads. Never show a raw ISO date ("2024-03-12"),
 // a bare decimal ("0.00") or a number without grouping: use these. Locale and currency
-// come from config/site.ts; pass `currency` for a one-off (e.g. "VND").
+// come from config/site.ts (and timeZone: server and browser must agree); pass `currency` for a one-off (e.g. "VND").
 
 const toDate = (value: string | number | Date) => (value instanceof Date ? value : new Date(value));
 
 /** "Mar 12, 2024" */
 export function formatDate(value: string | number | Date): string {
-  return new Intl.DateTimeFormat(site.locale, { dateStyle: "medium" }).format(toDate(value));
+  return new Intl.DateTimeFormat(site.locale, { dateStyle: "medium", timeZone: site.timeZone }).format(toDate(value));
 }
 
 /** "Mar 12, 2024, 10:32 AM" */
 export function formatDateTime(value: string | number | Date): string {
-  return new Intl.DateTimeFormat(site.locale, { dateStyle: "medium", timeStyle: "short" }).format(toDate(value));
+  return new Intl.DateTimeFormat(site.locale, { dateStyle: "medium", timeStyle: "short", timeZone: site.timeZone }).format(toDate(value));
 }
 
 /** "3 days ago", "in 2 hours" */
