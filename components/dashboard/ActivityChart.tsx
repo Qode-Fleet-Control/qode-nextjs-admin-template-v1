@@ -49,19 +49,19 @@ export function ActivityChart() {
             >
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="var(--border)"
+                stroke="hsl(var(--border))"
                 vertical={false}
               />
               <XAxis
                 dataKey="date"
-                stroke="var(--muted-foreground)"
+                stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
                 interval={4}
               />
               <YAxis
-                stroke="var(--muted-foreground)"
+                stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
@@ -69,17 +69,17 @@ export function ActivityChart() {
               />
               <Tooltip
                 contentStyle={{
-                  background: "var(--popover)",
-                  border: "1px solid var(--border)",
+                  background: "hsl(var(--popover))",
+                  border: "1px solid hsl(var(--border))",
                   borderRadius: "var(--radius)",
-                  color: "var(--popover-foreground)",
+                  color: "hsl(var(--popover-foreground))",
                   fontSize: 12,
                 }}
               />
               <Line
                 type="monotone"
                 dataKey="visitors"
-                stroke="var(--primary)"
+                stroke="hsl(var(--primary))"
                 strokeWidth={2}
                 dot={false}
                 activeDot={{ r: 4 }}

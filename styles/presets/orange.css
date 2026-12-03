@@ -1,0 +1,20 @@
+/* Brand preset: orange. Sets the primary colour (buttons, links, focus ring, active nav). */
+:root {
+  --primary: 15.7 100% 39.6%;
+  --primary-foreground: 180 0% 98%;
+  --ring: 15.7 100% 39.6%;
+  --chart-1: 15.7 100% 39.6%;
+  --sidebar-primary: 15.7 100% 39.6%;
+  --sidebar-primary-foreground: 180 0% 98%;
+  --sidebar-ring: 15.7 100% 39.6%;
+}
+
+.dark {
+  --primary: 31.8 100% 50.7%;
+  --primary-foreground: 0 0% 9.1%;
+  --ring: 31.8 100% 50.7%;
+  --chart-1: 31.8 100% 50.7%;
+  --sidebar-primary: 31.8 100% 50.7%;
+  --sidebar-primary-foreground: 0 0% 9.1%;
+  --sidebar-ring: 31.8 100% 50.7%;
+}

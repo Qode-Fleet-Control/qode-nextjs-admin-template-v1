@@ -45,18 +45,18 @@ export function ChannelBarChart() {
             >
               <CartesianGrid
                 strokeDasharray="3 3"
-                stroke="var(--border)"
+                stroke="hsl(var(--border))"
                 vertical={false}
               />
               <XAxis
                 dataKey="channel"
-                stroke="var(--muted-foreground)"
+                stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                stroke="var(--muted-foreground)"
+                stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
@@ -64,19 +64,19 @@ export function ChannelBarChart() {
                 unit="%"
               />
               <Tooltip
-                cursor={{ fill: "var(--muted)", opacity: 0.4 }}
+                cursor={{ fill: "hsl(var(--muted))", opacity: 0.4 }}
                 formatter={(value) => [`${value}%`, "Share"]}
                 contentStyle={{
-                  background: "var(--popover)",
-                  border: "1px solid var(--border)",
+                  background: "hsl(var(--popover))",
+                  border: "1px solid hsl(var(--border))",
                   borderRadius: "var(--radius)",
-                  color: "var(--popover-foreground)",
+                  color: "hsl(var(--popover-foreground))",
                   fontSize: 12,
                 }}
               />
               <Bar
                 dataKey="share"
-                fill="var(--primary)"
+                fill="hsl(var(--primary))"
                 radius={[4, 4, 0, 0]}
                 maxBarSize={72}
               />
